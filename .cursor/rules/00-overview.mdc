@@ -4,7 +4,7 @@ Use this when asked about "how it works", "where to change X", or "what runs in 
 
 ## System Architecture
 - **MCP Server**: Stdio-based server for Claude/LLM integration
-- **HTTP Servers**: Development server (port 3001) and streamable HTTP server (port 3122)
+- **HTTP Servers**: Development server (port 3002) and streamable HTTP server (port 3124)
 - **Search Pipeline**: BM25-only (FTS5) → metadata-driven configuration → formatted results
 - **Metadata-Driven**: All source configurations centralized in `src/metadata.json`
 - **Submodule Management**: Shallow, single-branch clones with blob filtering for performance
@@ -18,7 +18,7 @@ Use this when asked about "how it works", "where to change X", or "what runs in 
 - **ABAP Integration**: 40,761+ files across 8 versions with intelligent version filtering
 
 ## Production Setup
-- **Remote Server**: Hosted MCP server at https://mcp-abap.marianzeis.de/mcp
+- **MCP connection**: Use a company-managed instance. See `REMOTE_SETUP.md` for setup and network controls.
 - **PM2**: 3 processes (proxy, http, streamable) via `ecosystem.config.cjs`
 - **Deployment**: GitHub Actions → SSH → enhanced `setup.sh` → PM2 restart
 - **Health**: Multiple endpoints (/status, /health, /healthz, /readyz)
